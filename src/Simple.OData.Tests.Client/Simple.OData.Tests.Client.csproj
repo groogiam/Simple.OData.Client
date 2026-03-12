@@ -1,9 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
-	<PropertyGroup>
-		<TargetFrameworks>net8.0;net7.0;net48;</TargetFrameworks>
-	</PropertyGroup>
-
+    
 	<PropertyGroup>
 		<DefineConstants>$(DefineConstants);MOCK_HTTP</DefineConstants>
 	</PropertyGroup>

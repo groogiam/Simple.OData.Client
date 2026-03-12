@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net7.0;netstandard2.0</TargetFrameworks>
 		<RootNamespace>Simple.OData.Client</RootNamespace>
 		<DocumentationFile>$(DocumentationFile)\$(AssemblyName).xml</DocumentationFile>
 		<StrongNamePublicKey>$(StrongNamePublicKey)</StrongNamePublicKey>
@@ -9,9 +8,10 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+        <PackageId>Groogiam.Simple.OData.Client.Core</PackageId>
 		<Summary>Simple.OData.Client helps you interact with OData APIs that comply with any version of the OData standard.</Summary>
 		<Description>
-			$(Summary) Please make sure you are also referencing either the Simple.OData.V4.Client and/or the Simple.OData.V3.Client package(s).
+			$(Summary) Please make sure you are also referencing either the Groogiam.Simple.OData.V4.Client and/or the Groogiam.Simple.OData.V3.Client package(s).
 
 			Commonly used types:
 			Simple.OData.Client.ODataClient
@@ -19,16 +19,7 @@
 		<PackageTags>$(PackageTags)</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
-	
-	<!--<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-		<PackageReference Include="System.Net.Http" Version="[4.*, 5.0.0)" />
-		<PackageReference Include="System.ValueTuple" Version="[4.*, 5.0.0)" />
-	</ItemGroup>-->
-	
-	<ItemGroup>
-		<!--<PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="All" />-->
-	</ItemGroup>
-	
+
 	<ItemGroup>
 		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
 			<_Parameter1>Simple.OData.Client.V3.Adapter, $(StrongNamePublicKey)</_Parameter1>

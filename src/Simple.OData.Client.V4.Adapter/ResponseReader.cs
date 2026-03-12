@@ -197,7 +197,7 @@ namespace Simple.OData.Client.V4.Adapter
 			if (entry is not null)
 			{
 				var odataEntry = entry as ODataResource;
-				foreach (var property in odataEntry.Properties)
+				foreach (var property in odataEntry.Properties.Cast<ODataProperty>())
 				{
 					entryNode.Entry.Data.Add(property.Name, GetPropertyValue(property.Value));
 				}
@@ -267,7 +267,7 @@ namespace Simple.OData.Client.V4.Adapter
 		{
 			if (value is ODataResource resource)
 			{
-				return resource.Properties.ToDictionary(x => x.Name, x => GetPropertyValue(x.Value));
+				return resource.Properties.ToDictionary(x => x.Name, x => GetPropertyValue(((ODataProperty)x).Value));
 			}
 			else if (value is ODataCollectionValue collectionValue)
 			{
